@@ -1,0 +1,8 @@
+package com.example.pam_tugasmandiri.model
+
+data class Laporan (
+    val id: Int,
+    val judul: String,
+    val lokasi: String,
+    val fotoUrl: String?
+)
