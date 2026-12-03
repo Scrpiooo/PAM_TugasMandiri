@@ -1,49 +1,92 @@
 package com.example.pam_tugasmandiri
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.pam_tugasmandiri.data.pantauStatus
+import kotlinx.coroutines.launch
+import kotlin.time.TimeSource
+import com.example.pam_tugasmandiri.model.label
 import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import pam_tugasmandiri.shared.generated.resources.Res
-import pam_tugasmandiri.shared.generated.resources.compose_multiplatform
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 
 @Composable
 @Preview
 fun App() {
+    var hasil by remember {
+        mutableStateOf("Tekan tombol untuk mulai menguji Flow.")
+    }
+
+    val scope = rememberCoroutineScope()
+
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
+                .fillMaxSize()
                 .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+            Text("Pengujian Flow Status Laporan")
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = {
+                    scope.launch {
+                        hasil = ""
+
+                        val aliran = pantauStatus(7)
+
+                        val mulai1 = TimeSource.Monotonic.markNow()
+
+                        aliran.collect { status ->
+                            hasil += "${status.label()}\n"
+                        }
+
+                        val waktu1 = mulai1.elapsedNow().inWholeMilliseconds
+
+                        hasil += "Collect pertama: $waktu1 ms\n\n"
+
+                        val mulai2 = TimeSource.Monotonic.markNow()
+
+                        aliran.collect { status ->
+                            hasil += "${status.label()}\n"
+                        }
+
+                        val waktu2 = mulai2.elapsedNow().inWholeMilliseconds
+
+                        hasil += "Collect kedua: $waktu2 ms\n"
+                    }
                 }
+            ) {
+                Text("Mulai Pengujian")
             }
+
+            Button(
+                onClick = {
+                    scope.launch {
+                        hasil = ""
+
+                        pantauStatus(7)
+                            .map { it.label() }
+                            .filter { it != "Menunggu petugas" }
+                            .onEach { hasil += "Log: $it\n" }
+                            .collect { hasil += "Notifikasi: $it\n" }
+                    }
+                }
+            ) {
+                Text("Uji Filter dan Map")
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text(hasil)
         }
     }
 }
