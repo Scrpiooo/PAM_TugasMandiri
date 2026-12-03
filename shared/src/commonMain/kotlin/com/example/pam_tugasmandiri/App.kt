@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import com.example.pam_tugasmandiri.data.SumberLaporanPalsu
 
 @Composable
 @Preview
@@ -82,6 +83,22 @@ fun App() {
                 }
             ) {
                 Text("Uji Filter dan Map")
+            }
+
+            Button(
+                onClick = {
+                    scope.launch {
+                        hasil = ""
+
+                        SumberLaporanPalsu()
+                            .pantau(7)
+                            .collect { laporan ->
+                                hasil += "${laporan.status.label()}\n"
+                            }
+                    }
+                }
+            ) {
+                Text("Uji Sumber Laporan Palsu")
             }
 
             Spacer(modifier = Modifier.height(20.dp))
