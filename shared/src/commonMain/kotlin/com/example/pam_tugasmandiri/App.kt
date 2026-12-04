@@ -14,6 +14,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.pam_tugasmandiri.ui.PetaScreen
 import com.example.pam_tugasmandiri.ui.AlamatScreen
 import com.example.pam_tugasmandiri.ui.PengemudiScreen
+import androidx.navigation.toRoute
+import com.example.pam_tugasmandiri.ui.DaftarScreen
+import com.example.pam_tugasmandiri.ui.DetailScreen
 
 @Composable
 fun App() {
@@ -35,7 +38,7 @@ fun App() {
 
             NavHost(
                 navController = navController,
-                startDestination = Peta
+                startDestination = Daftar
             ) {
                 composable<Peta> {
                     PetaScreen()
@@ -47,6 +50,19 @@ fun App() {
 
                 composable<Pengemudi> {
                     PengemudiScreen()
+                }
+
+                composable<Daftar> {
+                    DaftarScreen(
+                        onPilihDetail = { id ->
+                            navController.navigate(Detail(id))
+                        }
+                    )
+                }
+
+                composable<Detail> { backStackEntry ->
+                    val detail = backStackEntry.toRoute<Detail>()
+                    DetailScreen(id = detail.id)
                 }
             }
         }
