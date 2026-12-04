@@ -16,6 +16,11 @@ import com.example.pam_tugasmandiri.ui.KartuLaporan
 import com.example.pam_tugasmandiri.model.StatusLaporan
 import com.example.pam_tugasmandiri.ui.laporanAktif
 
+fun ulangi(jumlah: Int, aksi: (Int) -> Unit) {
+    for (i in 1..jumlah) {
+        aksi(i)
+    }
+}
 @Composable
 @Preview
 fun App() {
@@ -43,6 +48,9 @@ fun App() {
     )
 
     val hasilFilter = laporanAktif(daftarLaporan)
+    ulangi(5) { angka ->
+        println("Pengulangan ke-$angka")
+    }
 
     MaterialTheme {
         Column(modifier = Modifier.padding(16.dp)) {
