@@ -11,19 +11,37 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.pam_tugasmandiri.model.Laporan
+import com.example.pam_tugasmandiri.ui.KartuLaporan
 
 @Composable
 @Preview
 fun App() {
+    val laporan = Laporan(
+        id = 1,
+        judul = "Proyektor mati",
+        lokasi = "GKU 1 R201",
+        fotoUrl = null
+    )
+
     MaterialTheme {
-        Column {
-            Text(
-                text = "Contoh Modifier",
-                fontSize = 20.sp,
-                modifier = Modifier
-                    .padding(16.dp)
-                    .background(Color(0xFFFFD54F))
-                    .padding(8.dp)
+        Column(modifier = Modifier.padding(16.dp)) {
+
+            // Cara 1: menggunakan nilai default
+            KartuLaporan(laporan)
+
+            // Cara 2: menggunakan ringkas = true
+            KartuLaporan(
+                laporan = laporan,
+                ringkas = true
+            )
+
+            // Cara 3: menggunakan onKlik
+            KartuLaporan(
+                laporan = laporan,
+                onKlik = {
+                    println("Laporan ${laporan.id} diklik")
+                }
             )
         }
     }
