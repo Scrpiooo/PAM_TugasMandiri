@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 fun DaftarScreen(
     onPilihDetail: (Int) -> Unit
 ) {
-    Button(onClick = { onPilihDetail(7) }) {
-        Text("Buka Detail 7")
+    Button(onClick = { onPilihDetail(999) }) {
+        Text("Uji ID 999")
     }
 }
