@@ -33,21 +33,42 @@ fun App() {
                 NavigationBar {
                     NavigationBarItem(
                         selected = currentDestination?.route?.contains("Peta") == true,
-                        onClick = { navController.navigate(Peta) },
+                        onClick = {
+                            navController.navigate(Peta) {
+                                popUpTo<Peta> {
+                                    inclusive = false
+                                }
+                                launchSingleTop = true
+                            }
+                        },
                         icon = { Text("🗺️") },
                         label = { Text("Peta") }
                     )
 
                     NavigationBarItem(
                         selected = currentDestination?.route?.contains("Alamat") == true,
-                        onClick = { navController.navigate(Alamat) },
+                        onClick = {
+                            navController.navigate(Peta) {
+                                popUpTo<Peta> {
+                                    inclusive = false
+                                }
+                                launchSingleTop = true
+                            }
+                        },
                         icon = { Text("📍") },
                         label = { Text("Alamat") }
                     )
 
                     NavigationBarItem(
                         selected = currentDestination?.route?.contains("Pengemudi") == true,
-                        onClick = { navController.navigate(Pengemudi) },
+                        onClick = {
+                            navController.navigate(Peta) {
+                                popUpTo<Peta> {
+                                    inclusive = false
+                                }
+                                launchSingleTop = true
+                            }
+                        },
                         icon = { Text("🚗") },
                         label = { Text("Pengemudi") }
                     )
