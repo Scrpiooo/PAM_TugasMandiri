@@ -1,44 +1,64 @@
+
 package com.example.pam_tugasmandiri
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.ui.PetaScreen
 import com.example.pam_tugasmandiri.ui.AlamatScreen
 import com.example.pam_tugasmandiri.ui.PengemudiScreen
-import androidx.navigation.toRoute
 import com.example.pam_tugasmandiri.ui.DaftarScreen
 import com.example.pam_tugasmandiri.ui.DetailScreen
 
 @Composable
 fun App() {
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
 
     MaterialTheme {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Button(onClick = { navController.navigate(Peta) }) {
-                Text("Peta")
-            }
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = currentDestination?.route?.contains("Peta") == true,
+                        onClick = { navController.navigate(Peta) },
+                        icon = { Text("🗺️") },
+                        label = { Text("Peta") }
+                    )
 
-            Button(onClick = { navController.navigate(Alamat) }) {
-                Text("Alamat")
-            }
+                    NavigationBarItem(
+                        selected = currentDestination?.route?.contains("Alamat") == true,
+                        onClick = { navController.navigate(Alamat) },
+                        icon = { Text("📍") },
+                        label = { Text("Alamat") }
+                    )
 
-            Button(onClick = { navController.navigate(Pengemudi) }) {
-                Text("Pengemudi")
+                    NavigationBarItem(
+                        selected = currentDestination?.route?.contains("Pengemudi") == true,
+                        onClick = { navController.navigate(Pengemudi) },
+                        icon = { Text("🚗") },
+                        label = { Text("Pengemudi") }
+                    )
+                }
             }
+        ) { innerPadding ->
 
             NavHost(
                 navController = navController,
-                startDestination = Daftar
+                startDestination = Peta,
+                modifier = Modifier.padding(innerPadding)
             ) {
                 composable<Peta> {
                     PetaScreen()
