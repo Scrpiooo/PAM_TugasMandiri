@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -15,19 +16,40 @@ import com.example.pam_tugasmandiri.viewmodel.FormLaporanViewModel
 
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+    selesai: () -> Unit,
+    vm: FormLaporanViewModel = viewModel {
+        FormLaporanViewModel()
+    }
 ) {
     val state by vm.uiState.collectAsState()
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+
+    LaunchedEffect(state.pesan) {
+        if (state.pesan == "Laporan terkirim") {
+            selesai()
+        }
+    }
+
+    Column(
+        Modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         KolomTeks("Judul", state.judul, vm::ubahJudul)
+
         state.pesanGalat?.let {
             Text(it)
         }
 
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
-        Button(onClick = vm::kirim, enabled = state.bisaKirim) {
+
+        Button(
+            onClick = vm::kirim,
+            enabled = state.bisaKirim
+        ) {
             Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
         }
-        state.pesan?.let { Text(it) }
+
+        state.pesan?.let {
+            Text(it)
+        }
     }
 }
