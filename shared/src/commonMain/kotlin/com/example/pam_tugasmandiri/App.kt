@@ -13,36 +13,44 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.pam_tugasmandiri.model.Laporan
 import com.example.pam_tugasmandiri.ui.KartuLaporan
+import com.example.pam_tugasmandiri.model.StatusLaporan
+import com.example.pam_tugasmandiri.ui.laporanAktif
 
 @Composable
 @Preview
 fun App() {
-    val laporan = Laporan(
-        id = 1,
-        judul = "Proyektor mati",
-        lokasi = "GKU 1 R201",
-        fotoUrl = null
+    val daftarLaporan = listOf(
+        Laporan(
+            id = 1,
+            judul = "Proyektor mati",
+            lokasi = "GKU 1 R201",
+            fotoUrl = null
+        ),
+        Laporan(
+            id = 2,
+            judul = "Lampu rusak",
+            lokasi = "Gedung C",
+            fotoUrl = null,
+            status = StatusLaporan.Selesai("Sudah Diperbaiki")
+        ),
+        Laporan(
+            id = 3,
+            judul = "AC tidak dingin",
+            lokasi = "Lab Komputer",
+            fotoUrl = null,
+            status = StatusLaporan.Diproses("Andi")
+        )
     )
+
+    val hasilFilter = laporanAktif(daftarLaporan)
 
     MaterialTheme {
         Column(modifier = Modifier.padding(16.dp)) {
+            Text("Daftar Laporan Aktif")
 
-            // Cara 1: menggunakan nilai default
-            KartuLaporan(laporan)
-
-            // Cara 2: menggunakan ringkas = true
-            KartuLaporan(
-                laporan = laporan,
-                ringkas = true
-            )
-
-            // Cara 3: menggunakan onKlik
-            KartuLaporan(
-                laporan = laporan,
-                onKlik = {
-                    println("Laporan ${laporan.id} diklik")
-                }
-            )
+            hasilFilter.forEach { laporan ->
+                KartuLaporan(laporan = laporan)
+            }
         }
     }
 }
