@@ -7,6 +7,9 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pam_tugasmandiri.viewmodel.DetailUiState
 import com.example.pam_tugasmandiri.viewmodel.DetailViewModel
+import androidx.compose.material3.Button
+import com.example.pam_tugasmandiri.data.PenyimpananLaporan
+import com.example.pam_tugasmandiri.model.StatusLaporan
 
 @Composable
 fun DetailScreen(
@@ -25,6 +28,28 @@ fun DetailScreen(
             Text("ID: ${hasil.laporan.id}")
             Text("Judul: ${hasil.laporan.judul}")
             Text("Lokasi: ${hasil.laporan.lokasi}")
+
+            Text(
+                "Status: ${
+                    when (val status = hasil.laporan.status) {
+                        StatusLaporan.Baru -> "Baru"
+                        is StatusLaporan.Diproses -> "Diproses oleh ${status.petugas}"
+                        is StatusLaporan.Selesai -> "Selesai: ${status.catatan}"
+                        is StatusLaporan.Ditolak -> "Ditolak: ${status.alasan}"
+                    }
+                }"
+            )
+
+            Button(
+                onClick = {
+                    PenyimpananLaporan.ubahStatus(
+                        id,
+                        StatusLaporan.Diproses("Petugas Kampus")
+                    )
+                }
+            ) {
+                Text("Ubah ke Diproses")
+            }
         }
 
         is DetailUiState.TidakDitemukan -> {
