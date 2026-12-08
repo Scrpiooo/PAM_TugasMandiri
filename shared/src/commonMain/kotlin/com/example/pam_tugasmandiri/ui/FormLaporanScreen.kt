@@ -18,7 +18,9 @@ import com.example.pam_tugasmandiri.viewmodel.FormLaporanViewModel
 fun FormLaporanScreen(
     selesai: () -> Unit,
     vm: FormLaporanViewModel = viewModel {
-        FormLaporanViewModel()
+        FormLaporanViewModel(
+            sumber = TODO()
+        )
     }
 ) {
     val state by vm.uiState.collectAsState()

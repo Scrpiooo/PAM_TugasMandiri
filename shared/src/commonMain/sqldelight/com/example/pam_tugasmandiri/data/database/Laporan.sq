@@ -1,0 +1,9 @@
+CREATE TABLE laporan (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    status TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM laporan;
