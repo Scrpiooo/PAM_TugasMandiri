@@ -5,4 +5,8 @@ sealed class StatusLaporan{
     data class Diproses(val petugas: String) : StatusLaporan()
     data class Selesai(val catatan: String) : StatusLaporan()
     data class Ditolak(val alasan: String) : StatusLaporan()
+    companion object {
+        val Menunggu: StatusLaporan
+    }
+
 }
