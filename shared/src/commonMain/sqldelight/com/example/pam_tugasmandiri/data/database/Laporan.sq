@@ -1,3 +1,4 @@
+
 CREATE TABLE laporan (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     judul TEXT NOT NULL,
@@ -5,5 +6,16 @@ CREATE TABLE laporan (
     status TEXT NOT NULL
 );
 
-selectAll:
+semua:
 SELECT * FROM laporan;
+
+byId:
+SELECT * FROM laporan
+WHERE id = ?;
+
+simpan:
+INSERT INTO laporan(judul, lokasi, status)
+VALUES (?, ?, ?);
+
+hapusSemua:
+DELETE FROM laporan;
