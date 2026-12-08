@@ -7,8 +7,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.pam_tugasmandiri.data.Sumber
+import com.example.pam_tugasmandiri.model.Laporan
+import kotlinx.coroutines.CancellationException
+import com.example.pam_tugasmandiri.model.StatusLaporan
 
-class FormLaporanViewModel : ViewModel() {
+class FormLaporanViewModel (private val sumber: Sumber<Laporan>) : ViewModel() {
+
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -18,11 +23,36 @@ class FormLaporanViewModel : ViewModel() {
         _uiState.update { it.copy(lokasi = teks) }
 
     fun kirim() {
-        if (!_uiState.value.bisaKirim) return
+        val data = _uiState.value
+        if (!data.bisaKirim) return
+
         viewModelScope.launch {
             _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800) // Pertemuan 6: diganti panggilan server
-            _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim") // teks pesan dugaan
+
+            try {
+                sumber.kirim(
+                    Laporan(
+                        id = 0,
+                        judul = data.judul,
+                        lokasi = data.lokasi,
+                        fotoUrl = null,
+                        status = StatusLaporan.Baru
+                    )
+                )
+
+                _uiState.value = FormLaporanUiState(
+                    pesan = "Laporan terkirim"
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        sedangMengirim = false,
+                        pesan = "Gagal mengirim laporan"
+                    )
+                }
+            }
         }
     }
 }
